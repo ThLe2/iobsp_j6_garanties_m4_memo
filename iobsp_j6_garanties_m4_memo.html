@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche mémo — La caution d&#x27;un organisme</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 6 — MODULE 4</div><h1>La caution d&#x27;un organisme</h1><p class="sous">Fiche mémo — mécanisme, coût, restitution éventuelle, comparaison avec l&#x27;hypothèque</p></div></header>
+<main class="wrap"><a class="dl" href="J6_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+
+<h2>1 · Le mécanisme</h2>
+<div class="enc"><p>Un <b>organisme spécialisé</b> se porte caution du prêt : il s'engage envers le prêteur à payer en cas de défaillance de l'emprunteur. C'est un <b>cautionnement</b> (art. 2288 du code civil), consenti par un professionnel — donc une <b>sûreté personnelle</b>.</p></div>
+<table><tbody>
+<tr><td><b>Formalités</b></td><td>Ni acte notarié de garantie, ni inscription, ni mainlevée</td></tr>
+<tr><td><b>Accord</b></td><td>L'organisme étudie le dossier selon ses propres critères ; un refus renvoie vers une garantie hypothécaire</td></tr>
+<tr><td><b>En cas d'impayés</b></td><td>L'organisme paie le prêteur, puis exerce son <b>recours contre l'emprunteur</b> (art. 2308 et s.) : la dette change de créancier, elle ne disparaît pas</td></tr>
+<tr><td><b>Protections de la caution</b></td><td>Celles des art. 2299 à 2303 visent la caution <b>personne physique</b> : elles ne profitent pas à l'organisme</td></tr>
+</tbody></table>
+
+<h2>2 · Le coût</h2>
+<table><thead><tr><th>Élément</th><th>Règle</th></tr></thead><tbody>
+<tr><td><b>Commission</b></td><td>Rémunère l'organisme — montant selon ses conditions et le profil du dossier</td></tr>
+<tr><td><b>Participation au fonds mutuel</b></td><td>Mutualise le risque entre emprunteurs ; une partie <b>peut</b> être restituée à la fin du prêt, selon les conditions de l'organisme et du produit</td></tr>
+<tr><td><b>Restitution</b></td><td><b>Éventuelle</b> : existence, montant et calendrier — y compris en cas de remboursement anticipé — se lisent dans les conditions. Aucun pourcentage n'est une règle</td></tr>
+<tr><td><b>TAEG</b></td><td>Le coût de la garantie entre dans le coût total du crédit</td></tr>
+</tbody></table>
+
+<h2>3 · Hypothèque ou caution : la grille</h2>
+<table><thead><tr><th></th><th>Garantie hypothécaire</th><th>Caution d'un organisme</th></tr></thead><tbody>
+<tr><td><b>Nature</b></td><td>Sûreté réelle immobilière</td><td>Sûreté personnelle</td></tr>
+<tr><td><b>Mise en place</b></td><td>Acte notarié, inscription</td><td>Accord de l'organisme</td></tr>
+<tr><td><b>Coût initial</b></td><td>Émoluments + TVA, TPF (sauf prêteur de deniers), CSI, débours</td><td>Commission + participation</td></tr>
+<tr><td><b>Coût de sortie</b></td><td>Mainlevée si revente avant la date extrême</td><td>Aucune mainlevée ; restitution éventuelle</td></tr>
+<tr><td><b>En cas d'impayés</b></td><td>Saisie du bien, droit de préférence et de suite</td><td>L'organisme paie puis se retourne contre l'emprunteur</td></tr>
+</tbody></table>
+
+<h2>4 · Comparer sans palmarès</h2>
+<div class="enc ci"><span class="t">LA MÉTHODE</span><p>Pour chaque garantie possible : <b>coût initial</b> · <b>coût de sortie</b> sur la durée réelle de détention · <b>coût net</b>. Les frais inconnus se déclarent comme tels, et se font chiffrer sur devis. La bonne garantie dépend du projet, de la durée de détention et de l'acceptation du dossier.</p></div>
+<div class="enc"><span class="t">EXEMPLE — PRÊT DE 200 000 € DANS L'ANCIEN, REVENTE À SIX ANS</span><p>Prêteur de deniers : 1 167,71 € + mainlevée. Caution (valeurs de démonstration) : 2 400 € versés, 1 320 € nets si 60 % de la participation de 1 800 € sont restitués. Point de bascule : une mainlevée supérieure à 152,29 €, sous réserve que la restitution soit réellement prévue.</p></div>
+<div class="enc al"><span class="t">À PROSCRIRE</span><p>Citer un barème d'organisme comme une règle · annoncer une restitution comme acquise · présenter la caution comme « la meilleure » ou « la plus répandue » sans source.</p></div>
+<p class="src">Sources vérifiées au 04/12/2026 : code civil, art. 2288, 2299 à 2303, 2308 et s. · code de la consommation, art. L. 314-1 (coût total du crédit) · conditions des organismes de cautionnement, à consulter dossier par dossier. Montants de démonstration.</p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
